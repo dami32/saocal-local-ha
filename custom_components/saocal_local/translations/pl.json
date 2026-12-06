@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz ze zmiękczaczem SaoCal",
+        "description": "Podaj lokalny adres IP zmiękczacza SaoCal oraz parametry lokalnego JSON API (bez chmury, odczyt w czasie rzeczywistym).",
+        "data": {
+          "host": "Adres IP lub nazwa hosta",
+          "port": "Port",
+          "base_path": "Ścieżka bazowa API",
+          "scan_interval": "Interwał odświeżania"
+        },
+        "data_description": {
+          "host": "Lokalny adres IP zmiękczacza w sieci domowej, np. 10.5.25.61",
+          "port": "Port TCP lokalnego JSON API (domyślnie: 5333)",
+          "base_path": "Prefiks ścieżki w urządzeniu (domyślnie: /saocal)",
+          "scan_interval": "Co ile sekund Home Assistant ma odpytywać zmiękczacz (2–300 s)"
+        }
+      },
+      "reconfigure": {
+        "title": "Rekonfiguracja SaoCal Local",
+        "description": "Zaktualizuj lokalne parametry połączenia ze zmiękczaczem SaoCal.",
+        "data": {
+          "host": "Adres IP lub nazwa hosta",
+          "port": "Port",
+          "base_path": "Ścieżka bazowa API",
+          "scan_interval": "Interwał odświeżania"
+        },
+        "data_description": {
+          "host": "Lokalny adres IP zmiękczacza w sieci domowej, np. 10.5.25.61",
+          "port": "Port TCP lokalnego JSON API (domyślnie: 5333)",
+          "base_path": "Prefiks ścieżki w urządzeniu (domyślnie: /saocal)",
+          "scan_interval": "Co ile sekund Home Assistant ma odpytywać zmiękczacz (2–300 s)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć z urządzeniem. Sprawdź adres IP, port 5333 i dostępność w tej samej sieci.",
+      "invalid_response": "Urządzenie odpowiedziało, ale nie zwróciło poprawnych danych JSON SaoCal (brak SRN/DID).",
+      "unknown": "Nieoczekiwany błąd podczas łączenia z urządzeniem"
+    },
+    "abort": {
+      "already_configured": "Ten zmiękczacz jest już skonfigurowany",
+      "reconfigure_successful": "Konfiguracja została zaktualizowana",
+      "unique_id_mismatch": "Podłączone urządzenie ma inny numer seryjny"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje SaoCal Local",
+        "data": {
+          "scan_interval": "Interwał odświeżania"
+        },
+        "data_description": {
+          "scan_interval": "Co ile sekund Home Assistant ma odpytywać zmiękczacz (2–300 s)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_flow": { "name": "Przepływ wody" },
+      "water_remaining": { "name": "Pozostała woda miękka" },
+      "resin_capacity": { "name": "Pozostała pojemność złoża" },
+      "salt_amount": { "name": "Poziom soli" },
+      "salt_weeks": { "name": "Zapas soli (tygodnie)" },
+      "salt_days": { "name": "Zapas soli (dni)" },
+      "days_to_regeneration": { "name": "Dni do regeneracji" },
+      "water_pressure": { "name": "Ciśnienie wody" },
+      "water_today": { "name": "Zużycie wody dzisiaj" },
+      "water_yesterday": { "name": "Zużycie wody wczoraj" },
+      "water_week": { "name": "Zużycie wody w tym tygodniu" },
+      "water_last_week": { "name": "Zużycie wody w zeszłym tygodniu" },
+      "water_month": { "name": "Zużycie wody w tym miesiącu" },
+      "water_last_month": { "name": "Zużycie wody w zeszłym miesiącu" },
+      "water_total": { "name": "Całkowite zużycie wody" },
+      "incoming_hardness": { "name": "Twardość wody surowej" },
+      "outgoing_hardness": { "name": "Twardość wody zmiękczonej" },
+      "regenerations_total": { "name": "Łączna liczba regeneracji" },
+      "regenerations_normal": { "name": "Ukończone regeneracje" },
+      "regenerations_incomplete": { "name": "Przerwane regeneracje" },
+      "last_regeneration": { "name": "Ostatnia regeneracja" },
+      "wifi_ssid": { "name": "Sieć Wi-Fi" },
+      "ip_address": { "name": "Adres IP" }
+    },
+    "binary_sensor": {
+      "regeneration": { "name": "Regeneracja" },
+      "firmware_update": { "name": "Dostępna aktualizacja oprogramowania" }
+    }
+  }
+}

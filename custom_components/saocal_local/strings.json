@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to SaoCal Water Softener",
+        "description": "Enter the local network details of your SaoCal controller (port 5333 local JSON API, no cloud required).",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "base_path": "API base path",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "host": "Local IP address of the softener, e.g. 10.5.25.61",
+          "port": "TCP port exposed by the local JSON API (default: 5333)",
+          "base_path": "Endpoint prefix on the device (default: /saocal)",
+          "scan_interval": "How often Home Assistant polls the softener (2–300 seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SaoCal Local",
+        "description": "Update the local connection parameters for your SaoCal controller.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "base_path": "API base path",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "host": "Local IP address of the softener, e.g. 10.5.25.61",
+          "port": "TCP port exposed by the local JSON API (default: 5333)",
+          "base_path": "Endpoint prefix on the device (default: /saocal)",
+          "scan_interval": "How often Home Assistant polls the softener (2–300 seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the device. Verify the IP address, port 5333, and that the device is on the same network.",
+      "invalid_response": "The device responded, but did not return valid SaoCal JSON data (missing SRN/DID).",
+      "unknown": "Unexpected error while connecting to the device"
+    },
+    "abort": {
+      "already_configured": "This water softener is already configured",
+      "reconfigure_successful": "Configuration updated successfully",
+      "unique_id_mismatch": "The connected device has a different serial number"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SaoCal Local Options",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often Home Assistant polls the softener (2–300 seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_flow": { "name": "Water flow" },
+      "water_remaining": { "name": "Remaining soft water" },
+      "resin_capacity": { "name": "Resin capacity" },
+      "salt_amount": { "name": "Salt level" },
+      "salt_weeks": { "name": "Salt reserve (weeks)" },
+      "salt_days": { "name": "Salt reserve (days)" },
+      "days_to_regeneration": { "name": "Days to regeneration" },
+      "water_pressure": { "name": "Water pressure" },
+      "water_today": { "name": "Water usage today" },
+      "water_yesterday": { "name": "Water usage yesterday" },
+      "water_week": { "name": "Water usage this week" },
+      "water_last_week": { "name": "Water usage last week" },
+      "water_month": { "name": "Water usage this month" },
+      "water_last_month": { "name": "Water usage last month" },
+      "water_total": { "name": "Total water usage" },
+      "incoming_hardness": { "name": "Raw water hardness" },
+      "outgoing_hardness": { "name": "Soft water hardness" },
+      "regenerations_total": { "name": "Total regenerations" },
+      "regenerations_normal": { "name": "Completed regenerations" },
+      "regenerations_incomplete": { "name": "Incomplete regenerations" },
+      "last_regeneration": { "name": "Last regeneration" },
+      "wifi_ssid": { "name": "Wi-Fi network" },
+      "ip_address": { "name": "IP address" }
+    },
+    "binary_sensor": {
+      "regeneration": { "name": "Regeneration" },
+      "firmware_update": { "name": "Firmware update available" }
+    }
+  }
+}
