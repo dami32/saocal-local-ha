@@ -49,6 +49,10 @@ logger:
     custom_components.saocal_local: debug
 ```
 
+## Aktualizacje przez HACS
+
+Nowe wersje są publikowane jako **GitHub Releases** (np. `v1.0.0`, `v1.0.1`) z dopasowanym numerem `version` w `manifest.json` oraz wpisem w [CHANGELOG.md](CHANGELOG.md). Dzięki temu HACS automatycznie wykryje nową wersję, pokaże opis zmian w Home Assistant i pozwoli zaktualizować integrację jednym kliknięciem.
+
 ## Testy lokalne
 
 ```bash

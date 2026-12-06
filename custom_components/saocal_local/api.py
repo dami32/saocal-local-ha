@@ -80,7 +80,7 @@ class SaoCalLocalApiClient:
         headers = {
             "Accept": "application/json",
             "Connection": "close",
-            "User-Agent": "HomeAssistant-SaoCalLocal/0.1.0",
+            "User-Agent": "HomeAssistant-SaoCalLocal/1.0.0",
         }
 
         _LOGGER.debug("Requesting SaoCal local status from %s", self._url)
