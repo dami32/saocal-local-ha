@@ -1,12 +1,18 @@
 {
   "domain": "saocal_local",
   "name": "SaoCal Local",
+  "categories": [
+    "water.water_treatment"
+  ],
   "codeowners": ["@dami32"],
   "config_flow": true,
   "documentation": "https://github.com/dami32/saocal-local-ha",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/dami32/saocal-local-ha/issues",
+  "loggers": [
+    "custom_components.saocal_local"
+  ],
   "requirements": [],
   "version": "0.1.0"
 }
